@@ -98,7 +98,7 @@ class PullRequestMergeBranchChecker(
             val pubKey = GitHubWebHookListener.getPubKeyFromRequestPath(hook.callbackUrl)
             if (pubKey == null || pubKey.isBlank()) {
                 // Old hook format
-                LOG.warn("Callback url (${hook.callbackUrl}) of hook '${hook.url}' does not contains security check public key")
+                LOG.warn("Callback url (${hook.callbackUrl}) of hook '${hook.url}' does not contain security check public key")
                 return false
             }
             val authData = myAuthDataStorage.find(pubKey)

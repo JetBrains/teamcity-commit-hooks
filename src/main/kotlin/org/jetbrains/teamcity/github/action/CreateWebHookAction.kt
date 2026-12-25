@@ -80,7 +80,7 @@ object CreateWebHookAction {
             throw e
         } catch (e: HttpRetryException) {
             val location = e.location ?: throw GitHubAccessException(GitHubAccessException.Type.InternalServerError, e.message)
-            LOG.warn("Received redirect (${e.responseCode()} from GitHub to location '$location'")
+            LOG.warn("Received redirect (${e.responseCode()}) from GitHub to location '$location'")
             val repository: Repository
             val id = URL(location).path.split('/').dropLast(1).last()
             try {
@@ -99,7 +99,7 @@ object CreateWebHookAction {
         if (callbackUrl != created.callbackUrl
             || authData.public != getPubKey(created.callbackUrl)) {
             // Weird
-            // Either callback url is null or does not contains public key part of callback
+            // Either callback url is null or does not contain public key part of callback
             context.authDataStorage.remove(authData)
             throw IllegalStateException("GitHub returned incorrect hook")
         }
@@ -120,7 +120,7 @@ object CreateWebHookAction {
             }
         }
 
-        // Remove missing hooks from storage as they don't exists remotely and we just created good one
+        // Remove missing hooks from storage as they don't exist remotely and we just created a good one
         context.storage.delete(info) { it.status == Status.MISSING }
 
         LOG.info("Successfully created hook $hookInfo")
