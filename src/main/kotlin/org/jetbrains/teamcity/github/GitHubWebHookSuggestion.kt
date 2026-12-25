@@ -72,7 +72,7 @@ open class GitHubWebHookSuggestion(private val WebHooksManager: WebHooksManager,
     override fun getType(): String = TYPE
 
     override fun getDisplayName(): String {
-        return "Suggests installing of a GitHub webhook for GitHub repositories configured in TeamCity"
+        return "Suggests installing a GitHub webhook for GitHub repositories configured in TeamCity"
     }
 
     override fun getCategories(): MutableCollection<ItemCategory> {

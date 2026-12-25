@@ -111,7 +111,7 @@ class GitHubWebHookListener(private val WebControllerManager: WebControllerManag
         val pubKey: String? = getPubKeyFromRequestPath(path)
         if (pubKey == null) {
             LOG.warn("Received hook event with signature header but without public key part of url")
-            return simpleText(response, SC_BAD_REQUEST, "'$X_Hub_Signature' is present but request url does not contains public key part")
+            return simpleText(response, SC_BAD_REQUEST, "'$X_Hub_Signature' is present but request url does not contain public key part")
         }
 
         LOG.debug("Received hook event with public key in path: $pubKey")

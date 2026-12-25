@@ -85,7 +85,7 @@ class WebHooksManager(links: WebLinks,
     private fun isBranchesInfoUpToDate(hook: WebHookInfo, newBranches: Map<String, String>): Boolean {
         val hookBranches = hook.lastBranchRevisions
 
-        // Maybe we have forgot about revisions (cache cleanup after server restart)
+        // Maybe we have forgotten about revisions (cache cleanup after server restart)
         if (hookBranches == null) {
             hook.updateBranchMapping(newBranches)
             return true
@@ -93,7 +93,7 @@ class WebHooksManager(links: WebLinks,
         for ((name, hash) in newBranches.entries) {
             val old = hookBranches[name]
             if (old == null) {
-                LOG.warn("Hook $hook have no revision saved for branch $name, but it should be $hash")
+                LOG.warn("Hook $hook has no revision saved for branch $name, but it should be $hash")
                 return false
             }
             if (old != hash) {

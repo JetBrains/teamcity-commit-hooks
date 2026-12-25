@@ -15,7 +15,7 @@ object DeleteWebHookAction {
 
     @Throws(GitHubAccessException::class)
     fun doRun(info: GitHubRepositoryInfo, client: GitHubClientEx, context: ActionContext): HookDeleteOperationResult {
-        // 0. Check whether there any hooks for repo in local cache. Return of none in cache.
+        // 0. Check whether there are any hooks for repo in local cache. Return if none in cache.
         var hooks = context.storage.getHooks(info)
         if (hooks.isEmpty()) return HookDeleteOperationResult.NeverExisted
 
@@ -23,7 +23,7 @@ object DeleteWebHookAction {
         // It's ok throw GitHubAccessException upwards
         GetAllWebHooksAction.doRun(info, client, context)
 
-        // 2. Remove missing hooks from storage as they don't exists remotely
+        // 2. Remove missing hooks from storage as they don't exist remotely
         context.storage.delete(info) { it.status == Status.MISSING }
 
         hooks = context.storage.getHooks(info)
@@ -32,7 +32,7 @@ object DeleteWebHookAction {
         val service = RepositoryServiceEx(client)
 
         // 3. Run 'delete' action remotely
-        // 4. If case of insufficient permissions - run 'disable' action remotely
+        // 4. In case of insufficient permissions - run 'disable' action remotely
         for (hook in hooks) {
             doDeleteOrDisable(client, context, hook, info, service)
         }
@@ -57,7 +57,7 @@ object DeleteWebHookAction {
             service.deleteHook(info.getRepositoryId(), hook.id.toInt())
         } catch(e: RequestException) {
             LOG.warnAndDebugDetails("Failed to delete webhook for repository ${info.id}: ${e.status}", e)
-            // TODO: There was not handel for 401. Investigate
+            // TODO: There was no handler for 401. Investigate
             context.handleCommonErrors(e)
             when (e.status) {
                 403, 404 -> {
@@ -80,7 +80,7 @@ object DeleteWebHookAction {
             context.updateOneHook(info.server, info.getRepositoryId(), rh)
         } catch(e: RequestException) {
             LOG.warnAndDebugDetails("Failed to delete webhook for repository ${info.id}: ${e.status}", e)
-            // TODO: There was not handel for 401. Investigate
+            // TODO: There was no handler for 401. Investigate
             context.handleCommonErrors(e)
             when (e.status) {
                 403, 404 -> {
